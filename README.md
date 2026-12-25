@@ -25,9 +25,8 @@ spring:
   jackson.serialization.indent_output: true
 
 management:
-  endpoints.web.exposure.include:
-    - '*'
-  endpoint.health.show-details: always
+  endpoints.web.exposure.include: health,info
+  endpoint.health.show-details: never
   health.circuitbreakers.enabled: true
 
 resilience4j.circuitbreaker:
