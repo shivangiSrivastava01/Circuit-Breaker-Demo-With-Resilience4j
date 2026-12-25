@@ -5,7 +5,7 @@
 ```
 <dependency>
     <groupId>org.springframework.cloud</groupId>
-    <artifactId>spring-cloud-starter-netflix-hystrix</artifactId>
+    <artifactId>resilience4j-spring-boot3</artifactId>
 </dependency>
 <dependency>
     <groupId>org.springframework.boot</groupId>
