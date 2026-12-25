@@ -11,8 +11,8 @@
 	<groupId>com.demo</groupId>
 	<artifactId>resilience4j-circuitbreaker</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>hystrix</name>
-	<description>Demo project for Hystrix</description>
+	<name>Resilience4j</name>
+	<description>Demo project for Resilience4j</description>
 	<url/>
 	<licenses>
 		<license/>
