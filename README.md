@@ -1,43 +1,25 @@
-# CIRCUIT-BREAKER-RESILIENCE4j-SETUP
+# Circuit Breaker Demo with Resilience4j
 
-## Add dependency in pom.xml File
+Demo of the circuit-breaker pattern using Resilience4j in Spring Boot, with health exposed via Actuator.
 
+## Tech stack
+- Java 17, Spring Boot 3.0.6
+- Resilience4j 2.0.2 (`resilience4j-spring-boot3`), Spring AOP, Actuator, Lombok
+- Maven
+
+## Configuration highlights
+- Sliding window 10, minimum 5 calls, 50% failure-rate threshold
+- 5s wait in open state, automatic half-open transition
+- Actuator exposes only `health,info`; circuit-breaker health indicator enabled
+
+## Run
+
+```bash
+./mvnw spring-boot:run
 ```
-<dependency>
-    <groupId>org.springframework.cloud</groupId>
-    <artifactId>resilience4j-spring-boot3</artifactId>
-</dependency>
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-actuator</artifactId>
-</dependency>
 
-```
+Check `http://localhost:8080/actuator/health` for circuit-breaker status.
 
-## Update application.yml file 
-
-Add resilience4j properties in application.yml file
-
-```yaml
-
-spring:
-  application.name: resilience4j-demo
-  jackson.serialization.indent_output: true
-
-management:
-  endpoints.web.exposure.include: health,info
-  endpoint.health.show-details: never
-  health.circuitbreakers.enabled: true
-
-resilience4j.circuitbreaker:
-  configs:
-    default:
-      registerHealthIndicator: true
-      slidingWindowSize: 10
-      minimumNumberOfCalls: 5
-      permittedNumberOfCallsInHalfOpenState: 3
-      automaticTransitionFromOpenToHalfOpenEnabled: true
-      waitDurationInOpenState: 5s
-      failureRateThreshold: 50
-      eventConsumerBufferSize: 10
-```
+## Structure
+- `src/main/java` — demo service/controller with circuit-breaker annotations
+- `src/main/resources/application.yml` — Resilience4j and Actuator config
